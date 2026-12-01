@@ -1,12 +1,15 @@
+import os
 from pathlib import Path
 
 from environs import Env
 
 env = Env()
 
-env_path = env.path("MAFIASI_ENV_FILE")
-if env_path.exists():
-    env.read_env(Path(env_path))
+env_file = os.environ.get("MAFIASI_ENV_FILE")
+if env_file:
+    env_path = Path(env_file)
+    if env_path.exists():
+        env.read_env(env_path)
 
 BASE_DIR = Path(__file__).parent.parent
 
