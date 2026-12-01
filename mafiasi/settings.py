@@ -3,9 +3,11 @@ import subprocess
 from pathlib import Path
 
 from environs import Env
-
 env = Env()
-env.read_env(env.path("MAFIASI_ENV_FILE", default=".env"))
+
+env_path = env.path("MAFIASI_ENV_FILE")
+if env_path.exists():
+    env.read_env(env_path)
 
 BASE_DIR = Path(__file__).parent.parent
 
