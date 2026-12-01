@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from environs import Env
+
 env = Env()
 
 env_path = env.path("MAFIASI_ENV_FILE")
