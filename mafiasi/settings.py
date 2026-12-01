@@ -5,7 +5,7 @@ env = Env()
 
 env_path = env.path("MAFIASI_ENV_FILE")
 if env_path.exists():
-    env.read_env(env_path)
+    env.read_env(Path(env_path))
 
 BASE_DIR = Path(__file__).parent.parent
 
