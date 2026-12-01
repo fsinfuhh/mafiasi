@@ -3,6 +3,7 @@ Implementation of a Vaultwarden admin API client
 """
 
 import enum
+import logging
 from dataclasses import dataclass
 from typing import Any, List, Mapping, Optional, Type, TypedDict, TypeVar
 
@@ -11,6 +12,7 @@ from django.conf import settings
 from django.utils.timezone import datetime
 
 Self = TypeVar("Self")
+logger = logging.getLogger("vault_vw_admin")
 
 
 @dataclass(frozen=True)
@@ -21,8 +23,8 @@ class VwOrganization:
     @classmethod
     def from_obj(cls: Type[Self], obj: Mapping[str, Any]) -> Self:
         return cls(
-            enabled=obj["Enabled"],
-            name=obj["Name"],
+            enabled=obj["enabled"],
+            name=obj["name"],
         )
 
 
@@ -45,12 +47,12 @@ class VwUser:
     @classmethod
     def from_obj(cls: Type[Self], obj: Mapping[str, Any]) -> Self:
         return cls(
-            created_at=datetime.fromisoformat(obj["CreatedAt"]) if "CreatedAt" in obj.keys() else None,
-            name=obj["Name"],
-            email=obj["Email"],
-            email_verified=obj["EmailVerified"],
-            organizations=[VwOrganization.from_obj(obj) for obj in obj["Organizations"]],
-            status=obj["_Status"],
+            created_at=datetime.fromisoformat(obj["createdAt"]) if "createdAt" in obj.keys() else None,
+            name=obj["name"],
+            email=obj["email"],
+            email_verified=obj["emailVerified"],
+            organizations=[VwOrganization.from_obj(obj) for obj in obj["organizations"]],
+            status=obj["_status"],
         )
 
 
@@ -77,6 +79,9 @@ class VwAdminClient:
             data={"token": self.admin_token},
             headers={"Content-Type": "application/x-www-form-urlencoded"},
         )
+        if response.status_code == 429:
+            logger.warning("Vaultwarden admin login rate limited (429)")
+            return False
         response.raise_for_status()
 
     def ensure_authentication(self):

@@ -1,5 +1,3 @@
-import os.path
-import subprocess
 from pathlib import Path
 
 from environs import Env
@@ -25,7 +23,7 @@ DATABASES = {
 OPENID_ISSUER = env.str("MAFIASI_OPENID_ISSUER", default="https://identity.mafiasi.de/realms/mafiasi")
 OPENID_CLIENT_ID = env.str("MAFIASI_OPENID_CLIENT_ID", default="mafiasi-dashboard")
 OPENID_CLIENT_SECRET = env.str("MAFIASI_OPENID_CLIENT_SECRET", required=True)
-OPENID_SCOPE = "openid profile email groups"
+OPENID_SCOPE = "openid profile email groups info realmail"
 OPENID_USER_MAPPER = "mafiasi.registration.user_mapping.MafiasiUserMapper"
 
 KEYCLOAK_ACCOUNT_CONSOLE_URL = env.str(
@@ -60,6 +58,22 @@ if ENABLE_LDAP_AUTH_BACKEND:
     AUTH_LDAP_ALWAYS_UPDATE_USER = False
 
     ROOT_DN = env.str("MAFIASI_LDAP_ROOT_DN")
+
+ENABLE_AUTHENTIK_LDAP_SYNC = env.bool("MAFIASI_ENABLE_AUTHENTIK_LDAP_SYNC", default=False)
+AUTHENTIK_API_URL = env.str("MAFIASI_AUTHENTIK_API_URL", default="")
+AUTHENTIK_API_TOKEN = env.str("MAFIASI_AUTHENTIK_API_TOKEN", default="")
+AUTHENTIK_API_TIMEOUT = env.int("MAFIASI_AUTHENTIK_API_TIMEOUT", default=15)
+STAGING = env.bool("STAGING", default=False)
+
+if ENABLE_AUTHENTIK_LDAP_SYNC:
+    LDAP_SERVERS["authentik"] = {
+        "CA": env.str("MAFIASI_AUTHENTIK_LDAP_CA", default=""),
+        "URI": env.str("MAFIASI_AUTHENTIK_LDAP_URI"),
+        "BIND_DN": env.str("MAFIASI_AUTHENTIK_LDAP_BIND_DN"),
+        "BIND_PASSWORD": env.str("MAFIASI_AUTHENTIK_LDAP_BIND_PW"),
+    }
+    AUTHENTIK_LDAP_USER_BASE_DN = env.str("MAFIASI_AUTHENTIK_LDAP_USER_BASE_DN")
+    AUTHENTIK_LDAP_GROUP_BASE_DN = env.str("MAFIASI_AUTHENTIK_LDAP_GROUP_BASE_DN")
 
 ENABLE_LDAP_REGISTRATION = env.bool("MAFIASI_ENABLE_LDAP_REGISTRATION")
 if ENABLE_LDAP_REGISTRATION:
@@ -156,8 +170,11 @@ INSTALLED_APPS = [
         ### dashboard apps
         "mafiasi.wiki" if env.bool("MAFIASI_ENABLE_WIKI", True) else None,
         "mafiasi.gprot" if env.bool("MAFIASI_ENABLE_GPROT", True) else None,
+        "mafiasi.tasks" if env.bool("MAFIASI_ENABLE_TASKS", True) else None,
+        "mafiasi.drinks" if env.bool("MAFIASI_ENABLE_DRINKS", True) else None,
         "mafiasi.nextcloud",
         "mafiasi.etherpad",
+        "mafiasi.overleaf",
         "mafiasi.bitpoll",
         "mafiasi.mattermost" if env.bool("MAFIASI_ENABLE_MATTERMOST", False) else None,
         "mafiasi.matrix" if env.bool("MAFIASI_ENABLE_MATRIX", True) else None,
@@ -168,11 +185,6 @@ INSTALLED_APPS = [
         "mafiasi.tauschen" if env.bool("MAFIASI_ENABLE_TAUSCHEN", True) else None,
         "mafiasi.link_shortener" if env.bool("MAFIASI_ENABLE_LINK_SHORTENER", True) else None,
         "mafiasi.vault" if ENABLE_VAULT_INTEGRATION else None,
-        "mafiasi.pks" if env.bool("MAFIASI_ENABLE_PKS", True) else None,
-        "mafiasi.kanboard" if env.bool("MAFIASI_ENABLE_KANBOARD", True) else None,
-        "mafiasi.whiteboard" if env.bool("MAFIASI_ENABLE_WHITEBOARD", True) else None,
-        "mafiasi.discourse" if env.bool("MAFIASI_ENABLE_DISCOURSE", True) else None,
-        "mafiasi.fb18" if env.bool("MAFIASI_ENABLE_FB18", True) else None,
         ###
         "django.contrib.admin",
         "django.contrib.admindocs",
@@ -210,7 +222,6 @@ TEMPLATE_ALLOWABLE_SETTINGS_VALUES = [
     "GUEST_INVITE_HINT",
     "USER_LOGIN_HINT",
     "GUEST_INVITE_INSTRUCTION_LINK",
-    "RAVEN_PUBLIC_DSN",
     "VAULT_URL",
     "KEYCLOAK_ACCOUNT_CONSOLE_URL",
 ]
@@ -307,22 +318,22 @@ GPROT_IMAGE_MAX_SIZE = 1
 GPROT_PDF_MAX_SIZE = 5
 
 IMPRINT_URL = "https://wiki.mafiasi.de/Fachschaft_Informatik:Impressum"
-WIKI_URL = "https://www2.informatik.uni-hamburg.de/Fachschaft/wiki/"
+WIKI_URL = "https://wiki.mafiasi.de/"
 SOGO_URL = env.str("MAFIASI_SOGO_URL", "https://sogo.mafiasi.de")
 GIT_URL = env.str("MAFIASI_GIT_URL", "https://git.mafiasi.de")
 TAUSCHEN_URL = "https://tauschen.mafiasi.de"
 NEXTCLOUD_URL = env.str("MAFIASI_NEXTCLOUD_URL", "https://cloud.mafiasi.de")
 JITSI_URL = "https://conference.mafiasi.de"
-DISCOURSE_URL = "https://archiv.mafiasi.de/forum/discourse"
-FB18_URL = "https://archiv.mafiasi.de/forum/fb18"
 BITPOLL_URL = env.str("MAFIASI_BITPOLL_URL", "https://bitpoll.mafiasi.de")
 WHITEBOARD_URL = "https://spacedeck.mafiasi.de"
-KANBOARD_URL = "https://kanboard.mafiasi.de"
 MATTERMOST_URL = env.str("MAFIASI_MATTERMOST_URL", "https://mattermost.mafiasi.de")
 MATRIX_URL = "https://matrix.mafiasi.de"
 MENSA_URL = "https://mensa.mafiasi.de"
 MODULKOMPASS_URL = "https://modulkompass.mafiasi.de"
 LINK_SHORTENER_URL = "https://l.mafiasi.de"
+TASKS_URL = "https://tasks.mafiasi.de"
+DRINKS_URL = "https://drinks.mafiasi.de"
+OVERLEAF_URL = env.str("MAFIASI_OVERLEAF_URL", "https://tex.mafiasi.de")
 
 if REGISTER_ENABLED:
     PKS_COMMUNITY_DOMAINS = REGISTER_DOMAINS + ["studium.uni-hamburg.de"]
@@ -338,6 +349,7 @@ EMAIL_ADDRESSES_PASSWORD = env.str("MAFIASI_EMAIL_ADDRESSES_PASSWORD")
 
 TEAM_EMAIL = env.str("MAFIASI_TEAM_EMAIL", "ag-server@informatik.uni-hamburg.de")
 EMAIL_HOST = env.str("MAFIASI_EMAIL_HOST")
+EMAIL_PORT = env.int("MAFIASI_EMAIL_PORT", 25)
 DEFAULT_FROM_EMAIL = env.str("MAFIASI_DEFAULT_FROM_EMAIL", "Mafiasi.de <ag-server@informatik.uni-hamburg.de>")
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
 EMAIL_SUBJECT_PREFIX = env.str("MAFIASI_EMAIL_SUBJECT_PREFIX", "[mafiasi.de] ")
@@ -369,7 +381,18 @@ GUEST_ACCEPT_INVITATION_MAIL = env.bool("MAFIASI_GUEST_ACCEPT_INVITATION_MAIL", 
 GUEST_INVITE_INSTRUCTION_LINK = "https://dash.crossmodal-learning.org/static_redir/instruction"
 
 OAUTH2_PROVIDER = {
-    "PKCE_REQUIRED": False,
+    "COMPLIANT_BCP_RFC9700_IMPLICIT_GRANT": True,
+    "COMPLIANT_BCP_RFC9700_PASSWORD_GRANT": True,
+    "COMPLIANT_BCP_RFC9700_PKCE_METHOD": True,
+    "COMPLIANT_BCP_RFC9700_ACCESS_TOKEN_TRANSPORT": True,
+    "COMPLIANT_BCP_RFC9700_AUTHZ_RESPONSE_ISS": True,
+    "COMPLIANT_BCP_RFC9700_TOKEN_STORAGE": True,
+    "COMPLIANT_BCP_RFC9700_REFRESH_TOKEN": True,
+    "REFRESH_TOKEN_REUSE_PROTECTION": True,
+    "COMPLIANT_BCP_RFC9700_REDIRECT_URI_SCHEME": not DEBUG,
+    "ALLOWED_REDIRECT_URI_SCHEMES": ["https"] + (["http"] if DEBUG else []),
+    "COMPLIANT_BCP_RFC9700_PKCE_REQUIRED": True,
+    "PKCE_REQUIRED": True,
 }
 
 SENTRY_DSN = env.str("SENTRY_DSN", default=None)
@@ -385,4 +408,4 @@ if SENTRY_DSN is not None:
         send_default_pii=True,
     )
 
-EMAIL_BACKEND = "django.core.mail.backends.dummy.EmailBackend"
+EMAIL_BACKEND = env.str("MAFIASI_EMAIL_BACKEND", "django.core.mail.backends.smtp.EmailBackend")
