@@ -27,7 +27,7 @@ DATABASES = {
 OPENID_ISSUER = env.str("MAFIASI_OPENID_ISSUER", default="https://identity.mafiasi.de/realms/mafiasi")
 OPENID_CLIENT_ID = env.str("MAFIASI_OPENID_CLIENT_ID", default="mafiasi-dashboard")
 OPENID_CLIENT_SECRET = env.str("MAFIASI_OPENID_CLIENT_SECRET", required=True)
-OPENID_SCOPE = "openid profile email groups info realmail"
+OPENID_SCOPE = "openid profile email groups info realmail offline_access"
 OPENID_USER_MAPPER = "mafiasi.registration.user_mapping.MafiasiUserMapper"
 
 KEYCLOAK_ACCOUNT_CONSOLE_URL = env.str(
@@ -391,8 +391,8 @@ OAUTH2_PROVIDER = {
     "COMPLIANT_BCP_RFC9700_ACCESS_TOKEN_TRANSPORT": True,
     "COMPLIANT_BCP_RFC9700_AUTHZ_RESPONSE_ISS": True,
     "COMPLIANT_BCP_RFC9700_TOKEN_STORAGE": True,
-    "COMPLIANT_BCP_RFC9700_REFRESH_TOKEN": False,
-    "REFRESH_TOKEN_REUSE_PROTECTION": False,
+    "COMPLIANT_BCP_RFC9700_REFRESH_TOKEN": True,
+    "REFRESH_TOKEN_REUSE_PROTECTION": True,
     "COMPLIANT_BCP_RFC9700_REDIRECT_URI_SCHEME": not DEBUG,
     "ALLOWED_REDIRECT_URI_SCHEMES": ["https"] + (["http"] if DEBUG else []),
     "COMPLIANT_BCP_RFC9700_PKCE_REQUIRED": True,
