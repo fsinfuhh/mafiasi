@@ -142,7 +142,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.locale.LocaleMiddleware",
-    "django.middleware.security.SecurityMiddleware"
+    "django.middleware.security.SecurityMiddleware",
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     "mafiasi.base.middleware.InvalidMailMiddleware",
     "mafiasi.base.special_day_middleware.SpecialDayMiddleware",
