@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Mafiasi\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 21:12+0100\n"
+"POT-Creation-Date: 2026-11-12 16:25+0100\n"
 "PO-Revision-Date: 2026-10-22 18:03+0200\n"
 "Last-Translator: kritzl <kritzl@kritzl.dev>\n"
 "Language-Team: \n"
@@ -145,12 +145,10 @@ msgid "Listed in no particular order."
 msgstr "Listed in no particular order."
 
 #: mafiasi/base/tokenbucket.py:27
-#, python-brace-format
 msgid "Limit for {} reached. Please wait until {}."
 msgstr "Limit for {} reached. Please wait until {}."
 
 #: mafiasi/base/tokenbucket.py:28
-#, python-brace-format
 msgid "Limit reached. Please wait until {}"
 msgstr "Limit reached. Please wait until {}"
 
@@ -1097,7 +1095,6 @@ msgid "Invalid group name."
 msgstr "Invalid group name."
 
 #: mafiasi/groups/models.py:120
-#, python-brace-format
 msgid "The group name must be at least {} characters"
 msgstr "The group name must be at least {} characters"
 
@@ -1465,7 +1462,6 @@ msgid "Could not create the account right now, please try again later."
 msgstr "Oh no Problem with cweation, pwease try later"
 
 #: mafiasi/guests/views.py:71
-#, python-brace-format
 msgid "{} was successfully invited."
 msgstr "{} was successfuwwy invited."
 
@@ -1694,7 +1690,6 @@ msgid "That does not look like a valid account name."
 msgstr "That does not look like a valid account name."
 
 #: mafiasi/registration/forms.py:27
-#, python-brace-format
 msgid "That does not look like a valid account name for {}."
 msgstr "That does not look like a valid account name for {}."
 
@@ -1948,7 +1943,6 @@ msgid "Sorry, but the provided token is invalid."
 msgstr "Sorry, but the provided token is invalid."
 
 #: mafiasi/registration/views.py:230
-#, python-brace-format
 msgid "Your nickname is now {}."
 msgstr "Now I call u {}. I likes :3"
 
@@ -1973,7 +1967,6 @@ msgid "Account exists at %s"
 msgstr "Know u since %s"
 
 #: mafiasi/registration/views.py:342
-#, python-brace-format
 msgid "Registration: Sending mail failed: {}"
 msgstr "Registration: Sending mail failed: {}"
 

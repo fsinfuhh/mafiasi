@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Mafiasi\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 21:12+0100\n"
+"POT-Creation-Date: 2026-11-17 16:55+0100\n"
 "PO-Revision-Date: 2026-11-05 18:12+0100\n"
 "Last-Translator: Markus Neblung <markus.neblung@uni-hamburg.de>\n"
 "Language-Team: \n"
@@ -151,12 +151,10 @@ msgid "Listed in no particular order."
 msgstr "In willkürlicher Reihenfolge aufgelistet."
 
 #: mafiasi/base/tokenbucket.py:27
-#, python-brace-format
 msgid "Limit for {} reached. Please wait until {}."
 msgstr "Grenze für {} erreicht. Bitte warte bis {}."
 
 #: mafiasi/base/tokenbucket.py:28
-#, python-brace-format
 msgid "Limit reached. Please wait until {}"
 msgstr "Grenze erreicht. Bitte warte bis: {}"
 
@@ -1017,7 +1015,6 @@ msgid "Invalid group name."
 msgstr "Ungültiger Gruppenname."
 
 #: mafiasi/groups/models.py:120
-#, python-brace-format
 msgid "The group name must be at least {} characters"
 msgstr "Der Gruppenname muss mindestens {} Zeichen lang sein"
 
@@ -1380,7 +1377,6 @@ msgid "Could not create the account right now, please try again later."
 msgstr "Account konnte nicht erstellt werden, probiers gerne später erneut"
 
 #: mafiasi/guests/views.py:71
-#, python-brace-format
 msgid "{} was successfully invited."
 msgstr "{} wurde erfolgreich eingeladen."
 
@@ -1616,7 +1612,6 @@ msgid "That does not look like a valid account name."
 msgstr "Das ist keine valide Kennung."
 
 #: mafiasi/registration/forms.py:27
-#, python-brace-format
 msgid "That does not look like a valid account name for {}."
 msgstr "Das ist keine valide E-Mail-Adresse für {}."
 
@@ -1853,7 +1848,6 @@ msgid "Sorry, but the provided token is invalid."
 msgstr "Tut uns leid, aber der angegebene Token ist ungültig."
 
 #: mafiasi/registration/views.py:230
-#, python-brace-format
 msgid "Your nickname is now {}."
 msgstr "Dein Spitzname ist nun {}."
 
@@ -1877,7 +1871,6 @@ msgid "Account exists at %s"
 msgstr "Account bei %s existiert bereits"
 
 #: mafiasi/registration/views.py:342
-#, python-brace-format
 msgid "Registration: Sending mail failed: {}"
 msgstr "Registrierung: Senden einer Mail fehlgeschlagen: {}"
 
