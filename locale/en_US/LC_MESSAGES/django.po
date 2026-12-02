@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Mafiasi\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 16:55+0100\n"
+"POT-Creation-Date: 2026-12-02 21:12+0100\n"
 "PO-Revision-Date: 2024-01-18 22:42+0100\n"
 "Last-Translator: Markus Neblung <markus.neblung@uni-hamburg.de>\n"
 "Language-Team: \n"
@@ -131,10 +131,12 @@ msgid "Listed in no particular order."
 msgstr ""
 
 #: mafiasi/base/tokenbucket.py:27
+#, python-brace-format
 msgid "Limit for {} reached. Please wait until {}."
 msgstr ""
 
 #: mafiasi/base/tokenbucket.py:28
+#, python-brace-format
 msgid "Limit reached. Please wait until {}"
 msgstr ""
 
@@ -896,6 +898,7 @@ msgid "Invalid group name."
 msgstr ""
 
 #: mafiasi/groups/models.py:120
+#, python-brace-format
 msgid "The group name must be at least {} characters"
 msgstr ""
 
@@ -1238,6 +1241,7 @@ msgid "Could not create the account right now, please try again later."
 msgstr ""
 
 #: mafiasi/guests/views.py:71
+#, python-brace-format
 msgid "{} was successfully invited."
 msgstr ""
 
@@ -1458,6 +1462,7 @@ msgid "That does not look like a valid account name."
 msgstr ""
 
 #: mafiasi/registration/forms.py:27
+#, python-brace-format
 msgid "That does not look like a valid account name for {}."
 msgstr ""
 
@@ -1665,6 +1670,7 @@ msgid "Sorry, but the provided token is invalid."
 msgstr ""
 
 #: mafiasi/registration/views.py:230
+#, python-brace-format
 msgid "Your nickname is now {}."
 msgstr ""
 
@@ -1688,6 +1694,7 @@ msgid "Account exists at %s"
 msgstr ""
 
 #: mafiasi/registration/views.py:342
+#, python-brace-format
 msgid "Registration: Sending mail failed: {}"
 msgstr ""
 

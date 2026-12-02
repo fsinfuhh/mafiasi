@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Mafiasi\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 16:55+0100\n"
+"POT-Creation-Date: 2026-12-02 21:12+0100\n"
 "PO-Revision-Date: 2026-11-12 16:04+0100\n"
 "Last-Translator: Timon Engelke <timon.engelke@uni-hamburg.de>\n"
 "Language-Team: \n"
@@ -159,10 +159,12 @@ msgid "Listed in no particular order."
 msgstr "Inscrite dans aucun ordre particulier."
 
 #: mafiasi/base/tokenbucket.py:27
+#, python-brace-format
 msgid "Limit for {} reached. Please wait until {}."
 msgstr "Limite pour {} atteint. S'il vous plaît attendre {}."
 
 #: mafiasi/base/tokenbucket.py:28
+#, python-brace-format
 msgid "Limit reached. Please wait until {}"
 msgstr "Limite atteinte. S'il vous plaît attendre {}"
 
@@ -1026,6 +1028,7 @@ msgid "Invalid group name."
 msgstr "Nom de groupe invalide."
 
 #: mafiasi/groups/models.py:120
+#, python-brace-format
 msgid "The group name must be at least {} characters"
 msgstr "Le nom du groupe doit être au moins {} caractères"
 
@@ -1386,6 +1389,7 @@ msgid "Could not create the account right now, please try again later."
 msgstr ""
 
 #: mafiasi/guests/views.py:71
+#, python-brace-format
 msgid "{} was successfully invited."
 msgstr "{} a été invité avec succès."
 
@@ -1619,6 +1623,7 @@ msgid "That does not look like a valid account name."
 msgstr "Ça ne ressemble pas un compte informatique."
 
 #: mafiasi/registration/forms.py:27
+#, python-brace-format
 msgid "That does not look like a valid account name for {}."
 msgstr "Ça ne ressemble pas une adresse e-mail de l'informatique pour {}."
 
@@ -1853,6 +1858,7 @@ msgid "Sorry, but the provided token is invalid."
 msgstr "Désolé, mais le jeton fourni ne est pas valide."
 
 #: mafiasi/registration/views.py:230
+#, python-brace-format
 msgid "Your nickname is now {}."
 msgstr "Votre nom est {}."
 
@@ -1876,6 +1882,7 @@ msgid "Account exists at %s"
 msgstr "Compte existant à %s"
 
 #: mafiasi/registration/views.py:342
+#, python-brace-format
 msgid "Registration: Sending mail failed: {}"
 msgstr "Enregistrement : L'envoi du courrier a échoué: {}"
 
