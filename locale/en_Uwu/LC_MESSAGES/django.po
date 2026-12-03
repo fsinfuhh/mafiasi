@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Mafiasi\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-12 16:25+0100\n"
+"POT-Creation-Date: 2026-12-03 17:47+0100\n"
 "PO-Revision-Date: 2026-10-22 18:03+0200\n"
 "Last-Translator: kritzl <kritzl@kritzl.dev>\n"
 "Language-Team: \n"
@@ -128,19 +128,19 @@ msgstr ""
 "href=\"mailto:%(team_email)s\">%(team_email)s</a></strong> and say what is "
 "wron.</p>"
 
-#: mafiasi/base/templates/base/technical_info.html:5
+#: mafiasi/base/templates/base/technical_info.html:4
 msgid "Technical Info"
 msgstr "Complicated thingies"
 
-#: mafiasi/base/templates/base/technical_info.html:10
+#: mafiasi/base/templates/base/technical_info.html:8
 msgid "License overview of third-party components"
 msgstr "License overview of third-party components"
 
-#: mafiasi/base/templates/base/technical_info.html:12
+#: mafiasi/base/templates/base/technical_info.html:11
 msgid "This site uses the following software/components:"
 msgstr "This site uses the following software/components:"
 
-#: mafiasi/base/templates/base/technical_info.html:67
+#: mafiasi/base/templates/base/technical_info.html:76
 msgid "Listed in no particular order."
 msgstr "Listed in no particular order."
 

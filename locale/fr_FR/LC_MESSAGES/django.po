@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Mafiasi\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 16:55+0100\n"
+"POT-Creation-Date: 2026-12-03 17:47+0100\n"
 "PO-Revision-Date: 2026-11-12 16:04+0100\n"
 "Last-Translator: Timon Engelke <timon.engelke@uni-hamburg.de>\n"
 "Language-Team: \n"
@@ -142,19 +142,19 @@ msgstr ""
 "suffit d'écrire un courriel à <strong><a href=\"mailto:"
 "%(team_email)s\">%(team_email)s </a></strong> et décrire votre problème.</p>"
 
-#: mafiasi/base/templates/base/technical_info.html:5
+#: mafiasi/base/templates/base/technical_info.html:4
 msgid "Technical Info"
 msgstr "Infos techniques"
 
-#: mafiasi/base/templates/base/technical_info.html:10
+#: mafiasi/base/templates/base/technical_info.html:8
 msgid "License overview of third-party components"
 msgstr "Aperçu des licences des composants tiers"
 
-#: mafiasi/base/templates/base/technical_info.html:12
+#: mafiasi/base/templates/base/technical_info.html:11
 msgid "This site uses the following software/components:"
 msgstr "Ce site utilise les logiciels / composants suivants:"
 
-#: mafiasi/base/templates/base/technical_info.html:67
+#: mafiasi/base/templates/base/technical_info.html:76
 msgid "Listed in no particular order."
 msgstr "Inscrite dans aucun ordre particulier."
 
