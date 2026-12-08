@@ -396,7 +396,7 @@ OAUTH2_PROVIDER = {
     "COMPLIANT_BCP_RFC9700_REDIRECT_URI_SCHEME": not DEBUG,
     "ALLOWED_REDIRECT_URI_SCHEMES": ["https"] + (["http"] if DEBUG else []),
     "COMPLIANT_BCP_RFC9700_PKCE_REQUIRED": True,
-    "PKCE_REQUIRED": True,
+    "PKCE_REQUIRED": False,
 }
 
 SENTRY_DSN = env.str("SENTRY_DSN", default=None)
