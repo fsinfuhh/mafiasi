@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Mafiasi\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 17:47+0100\n"
+"POT-Creation-Date: 2026-12-08 16:29+0100\n"
 "PO-Revision-Date: 2026-10-22 18:03+0200\n"
 "Last-Translator: kritzl <kritzl@kritzl.dev>\n"
 "Language-Team: \n"
@@ -387,7 +387,7 @@ msgstr "Scribble on the internet"
 msgid "Upload PDF"
 msgstr "give me PawDF"
 
-#: mafiasi/gprot/management/commands/send_reminders.py:29
+#: mafiasi/gprot/management/commands/send_reminders.py:31
 #, python-format
 msgid "Reminder: Memory minutes for \"%(coursename)s\""
 msgstr "Reminder: Memory minutes for \"%(coursename)s\""
@@ -1048,31 +1048,31 @@ msgstr ""
 msgid "No document has been uploaded yet."
 msgstr "No document has been uploaded yet."
 
-#: mafiasi/gprot/views.py:209 mafiasi/gprot/views.py:322
+#: mafiasi/gprot/views.py:211 mafiasi/gprot/views.py:324
 #, python-brace-format
 msgid "Only files up to {0} MB are allowed."
 msgstr "Me can only handle files up to {0} MB."
 
-#: mafiasi/gprot/views.py:211
+#: mafiasi/gprot/views.py:213
 msgid "Only PDF files are allowed."
 msgstr "Me only likes PawDF files."
 
-#: mafiasi/gprot/views.py:214 mafiasi/gprot/views.py:328
+#: mafiasi/gprot/views.py:216 mafiasi/gprot/views.py:330
 msgid "Please select a file to upload."
 msgstr "Pls choose file."
 
-#: mafiasi/gprot/views.py:229
+#: mafiasi/gprot/views.py:231
 msgid ""
 "This file was blocked because it is an original exam. Please do not try to "
 "upload it again because we will get problems with the university."
 msgstr ""
 "This looks like original exam. Pls don't do this. Uni will get angry at me."
 
-#: mafiasi/gprot/views.py:326
+#: mafiasi/gprot/views.py:328
 msgid "Only PNG, JPEG and GIF files are allowed."
 msgstr "Me only likes PNG, JPEG and GIF files."
 
-#: mafiasi/gprot/views.py:367
+#: mafiasi/gprot/views.py:369
 #, python-format
 msgid "New memory minutes for \"%(coursename)s\""
 msgstr "New memories for \"%(coursename)s\""
