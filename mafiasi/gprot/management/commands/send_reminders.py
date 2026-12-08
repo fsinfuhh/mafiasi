@@ -1,13 +1,15 @@
+import logging
 from datetime import date
 from smtplib import SMTPException
 
-import sentry_sdk
 from django.core.mail import send_mail
 from django.core.management.base import BaseCommand
 from django.template.loader import render_to_string
 from django.utils.translation import gettext as _
 
 from mafiasi.gprot.models import Reminder
+
+logger = logging.getLogger("send_reminders")
 
 
 class Command(BaseCommand):
@@ -35,4 +37,8 @@ class Command(BaseCommand):
                 )
                 reminder.delete()
             except SMTPException:
-                sentry_sdk.capture_exception()
+                logger.exception(
+                    "Failed to send reminder email to %s for course %s",
+                    reminder.user.email,
+                    reminder.course.name if reminder.course else "",
+                )

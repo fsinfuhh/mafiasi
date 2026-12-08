@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 import hashlib
 import json
+import logging
 import time
 from datetime import date
 from smtplib import SMTPException
 from urllib.parse import parse_qs, urlparse
 
 import magic
-import sentry_sdk
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
@@ -36,6 +36,8 @@ from mafiasi.gprot.models import (
 from mafiasi.gprot.sanitize import clean_html
 from mafiasi.teaching.forms import CourseForm, TeacherForm
 from mafiasi.teaching.models import Course, Teacher, insert_autocomplete_courses
+
+logger = logging.getLogger("gprot_views")
 
 
 @login_required
@@ -370,7 +372,7 @@ def send_notification_email(gprot, notification, request):
             [notification.user.email],
         )
     except SMTPException:
-        sentry_sdk.capture_exception()
+        logger.exception("Failed to send notification email to %s", notification.user.email)
 
 
 def notify_users(gprot, request):
