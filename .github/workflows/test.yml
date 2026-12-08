@@ -5,7 +5,6 @@ on:
   push: {}
 
 jobs:
-
   check-pre-commit:
     runs-on: ubuntu-latest
     steps:
@@ -57,12 +56,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: install pipenv
+        run: pipx install pipenv
       - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pipenv
-      - name: install pipenv
-        run: pip install pipenv
       - name: install project dependencies
         run: |
           sudo apt update

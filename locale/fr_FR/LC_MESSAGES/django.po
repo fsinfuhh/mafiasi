@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Mafiasi\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 16:55+0100\n"
+"POT-Creation-Date: 2026-12-08 16:49+0100\n"
 "PO-Revision-Date: 2026-11-12 16:04+0100\n"
 "Last-Translator: Timon Engelke <timon.engelke@uni-hamburg.de>\n"
 "Language-Team: \n"
@@ -117,7 +117,7 @@ msgstr ""
 "antidiskriminierung.html\" rel=\"external\">bureau anti-discrimination</a> "
 "de l'université sont là pour vous."
 
-#: mafiasi/base/templates/base/licenses.html:4
+#: mafiasi/base/templates/base/licenses.html:5
 msgid "License information"
 msgstr "Informations sur la licence"
 
@@ -154,7 +154,7 @@ msgstr "Aperçu des licences des composants tiers"
 msgid "This site uses the following software/components:"
 msgstr "Ce site utilise les logiciels / composants suivants:"
 
-#: mafiasi/base/templates/base/technical_info.html:70
+#: mafiasi/base/templates/base/technical_info.html:74
 msgid "Listed in no particular order."
 msgstr "Inscrite dans aucun ordre particulier."
 
@@ -418,7 +418,7 @@ msgstr "Écrire en ligne"
 msgid "Upload PDF"
 msgstr "Télécharger le PDF"
 
-#: mafiasi/gprot/management/commands/send_reminders.py:29
+#: mafiasi/gprot/management/commands/send_reminders.py:31
 #, python-format
 msgid "Reminder: Memory minutes for \"%(coursename)s\""
 msgstr "Rappel: Mémoires d'examen pour \"%(coursename)s\""
@@ -977,20 +977,20 @@ msgstr ""
 msgid "No document has been uploaded yet."
 msgstr "Aucun document n'a encore été téléchargé."
 
-#: mafiasi/gprot/views.py:209 mafiasi/gprot/views.py:322
+#: mafiasi/gprot/views.py:211 mafiasi/gprot/views.py:324
 #, python-brace-format
 msgid "Only files up to {0} MB are allowed."
 msgstr "Seuls les fichiers jusqu'à {0} Mo sont admis."
 
-#: mafiasi/gprot/views.py:211
+#: mafiasi/gprot/views.py:213
 msgid "Only PDF files are allowed."
 msgstr "Seuls les fichiers PDF sont autorisés."
 
-#: mafiasi/gprot/views.py:214 mafiasi/gprot/views.py:328
+#: mafiasi/gprot/views.py:216 mafiasi/gprot/views.py:330
 msgid "Please select a file to upload."
 msgstr "S'il vous plaît sélectionner un fichier à télécharger."
 
-#: mafiasi/gprot/views.py:229
+#: mafiasi/gprot/views.py:231
 msgid ""
 "This file was blocked because it is an original exam. Please do not try to "
 "upload it again because we will get problems with the university."
@@ -999,11 +999,11 @@ msgstr ""
 "pas essayer pas de le téléverser à nouveau afin d'éviter des problèmes avec "
 "l'université."
 
-#: mafiasi/gprot/views.py:326
+#: mafiasi/gprot/views.py:328
 msgid "Only PNG, JPEG and GIF files are allowed."
 msgstr "Seuls les fichiers PNG, JPEG et GIF sont autorisés."
 
-#: mafiasi/gprot/views.py:367
+#: mafiasi/gprot/views.py:369
 #, python-format
 msgid "New memory minutes for \"%(coursename)s\""
 msgstr "Nouveaux mémoires d'examen pour \"%(coursename)s\""
@@ -1852,30 +1852,30 @@ msgstr "Jeton non valide"
 msgid "Sorry, but the provided token is invalid."
 msgstr "Désolé, mais le jeton fourni ne est pas valide."
 
-#: mafiasi/registration/views.py:232
+#: mafiasi/registration/views.py:230
 msgid "Your nickname is now {}."
 msgstr "Votre nom est {}."
 
-#: mafiasi/registration/views.py:270
+#: mafiasi/registration/views.py:268
 msgid "Your email address has been changed."
 msgstr "Votre adresse é-mail a été modifiée."
 
-#: mafiasi/registration/views.py:292
+#: mafiasi/registration/views.py:290
 #, python-format
 msgid "Verify this address for %s"
 msgstr "Vérifiez cette adresse pour %s"
 
-#: mafiasi/registration/views.py:314
+#: mafiasi/registration/views.py:312
 #, python-format
 msgid "Account creation at %s"
 msgstr "Création de compte à %s"
 
-#: mafiasi/registration/views.py:329
+#: mafiasi/registration/views.py:327
 #, python-format
 msgid "Account exists at %s"
 msgstr "Compte existant à %s"
 
-#: mafiasi/registration/views.py:344
+#: mafiasi/registration/views.py:342
 msgid "Registration: Sending mail failed: {}"
 msgstr "Enregistrement : L'envoi du courrier a échoué: {}"
 
