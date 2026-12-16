@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "62e1643991ff3ab1cfcf3216c9d764b6cd01e034a9652ed546cedbc0f317e424"
+            "sha256": "52166a8c8096d0970f61bf463f784d8ec59c727433468955ade73600e46216d7"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -18,12 +18,12 @@
     "default": {
         "aiosmtpd": {
             "hashes": [
-                "sha256:2ad917d0e01050ab02ae4d5746ebaf2d7ac9807021d962dcaa8168f9732dd612",
-                "sha256:c232aff2d2d41a1b41db7dbb52d7c6f3d939affcd4722e79e650c7d113316695"
+                "sha256:5a811826e1a5a06c25ebc3e6c4a704613eb9a1bcf6b78428fbe865f4f6c9a4b8",
+                "sha256:72c99179ba5aa9ae0abbda6994668239b64a5ce054471955fe75f581d2592475"
             ],
             "index": "pypi",
-            "markers": "python_version ~= '3.6'",
-            "version": "==1.4.0"
+            "markers": "python_version >= '3.8'",
+            "version": "==1.4.6"
         },
         "annotated-types": {
             "hashes": [

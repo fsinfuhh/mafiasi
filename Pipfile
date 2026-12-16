@@ -24,7 +24,7 @@ sentry-sdk = "~=2.74"
 requests = "~=2.34"
 simple-openid-connect = { version = "~=2.5", extras = ["django"] }
 typing-extensions = "*"
-aiosmtpd = "1.4"
+aiosmtpd = "1.4.6"
 
 [dev-packages]
 responses = "~=0.26"
