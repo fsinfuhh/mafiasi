@@ -25,4 +25,4 @@ repos:
         name: Check that i18n files have been updated
         pass_filenames: false
         language: system
-        entry: pipenv run ./manage.py makemessages --all
+        entry: env MAFIASI_ENV_FILE=.env.test pipenv run ./manage.py makemessages --all

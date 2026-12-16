@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import hashlib
 import json
+import logging
 import time
 from datetime import date
 from smtplib import SMTPException
@@ -20,9 +21,8 @@ from django.utils.crypto import constant_time_compare
 from django.utils.translation import gettext as _
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
-from fuzzywuzzy import fuzz
-from PyPDF2 import PdfFileMerger
-from raven.contrib.django.raven_compat.models import client
+from pypdf import PdfWriter
+from rapidfuzz import fuzz
 
 from mafiasi.gprot.forms import GProtBasicForm, GProtCreateForm, GProtSearchForm
 from mafiasi.gprot.models import (
@@ -36,6 +36,8 @@ from mafiasi.gprot.models import (
 from mafiasi.gprot.sanitize import clean_html
 from mafiasi.teaching.forms import CourseForm, TeacherForm
 from mafiasi.teaching.models import Course, Teacher, insert_autocomplete_courses
+
+logger = logging.getLogger("gprot_views")
 
 
 @login_required
@@ -176,21 +178,21 @@ def _clean_pdf_metadata(gprot):
     )
 
     # Merging only one file cleans metadata
-    merger = PdfFileMerger()
+    writer = PdfWriter()
 
     # Django file fields aren't context managers :/
     gprot.content_pdf.open("rb")
-    merger.append(gprot.content_pdf)
+    writer.append(gprot.content_pdf)
     gprot.content_pdf.close()
 
-    merger.addMetadata(
+    writer.add_metadata(
         {
             "/Title": title,
         }
     )
 
     gprot.content_pdf.open("rb+")
-    merger.write(gprot.content_pdf)
+    writer.write(gprot.content_pdf)
     gprot.content_pdf.close()
 
 
@@ -370,7 +372,7 @@ def send_notification_email(gprot, notification, request):
             [notification.user.email],
         )
     except SMTPException:
-        client.captureException()
+        logger.exception("Failed to send notification email to %s", notification.user.email)
 
 
 def notify_users(gprot, request):
