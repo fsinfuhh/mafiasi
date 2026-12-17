@@ -2,7 +2,10 @@ name: test
 on:
   workflow_dispatch: {}
   workflow_call: {}
-  push: {}
+  push:
+    branches-ignore:
+      - master
+      - staging
 
 jobs:
   check-pre-commit:
